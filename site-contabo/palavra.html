@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>Palavra de hoje · Missão com Deus</title>
+<meta name="description" content="Ouça a Palavra de hoje: uma passagem bíblica, um estudo e uma oração final, em cerca de 5 minutos. Mensagens diárias da Missão com Deus, de graça.">
+<link rel="canonical" href="https://missaocomdeus.com.br/palavra.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Missão com Deus">
+<meta property="og:title" content="Palavra de hoje · Missão com Deus">
+<meta property="og:description" content="Uma passagem bíblica, um estudo e uma oração final para começar o dia. Ouça de graça.">
+<meta property="og:url" content="https://missaocomdeus.com.br/palavra.html">
 <link rel="icon" type="image/png" sizes="192x192" href="/icones/icon-192.png">
 <style>
   :root{--navy:#0e1a2e;--navy2:#16283f;--gold:#c9a24b;--gold2:#e3c877;--cream:#faf6ee;}
@@ -205,26 +212,26 @@
     ["Mateus 5:16","Que a nossa luz brilhe diante dos homens"],
     ["João 1:1-5","A Palavra que estava com Deus"],
     ["Apocalipse 3:20","Eis que estou à porta e bato"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"],
-    ["","Em breve"]
+    ["Mateus 26:41","Vigiai e orai para não cair em tentação"],
+    ["Romanos 6:12-14","O pecado não precisa governar a sua vida"],
+    ["1 Coríntios 10:13","Deus é fiel em meio à tentação"],
+    ["Efésios 4:26-27","Não deixem a ira criar raízes"],
+    ["Colossenses 3:13","Suportai-vos e perdoai-vos"],
+    ["Provérbios 15:1","A resposta branda desvia o furor"],
+    ["Provérbios 22:6","Ensina a criança no caminho"],
+    ["Lucas 15:20","O pai que corre ao encontro do filho"],
+    ["Salmo 147:3","O Senhor sara os quebrantados de coração"],
+    ["Mateus 5:44","Orai pelos que vos perseguem"],
+    ["Isaías 53:3-5","Cristo conhece a dor humana"],
+    ["Salmo 41:3","O Senhor sustenta no leito da enfermidade"],
+    ["2 Coríntios 1:3-4","Consolados para consolar"],
+    ["Salmo 34:17-18","O Senhor está perto de quem tem o coração ferido"],
+    ["Efésios 6:10-13","Fortalecei-vos no Senhor"],
+    ["Tiago 4:7-8","Sujeitai-vos a Deus e resisti ao mal"],
+    ["1 João 4:18","O amor de Cristo lança fora o medo"],
+    ["Salmo 121:7-8","O Senhor guardará a tua saída e a tua entrada"],
+    ["Romanos 8:26-28","O Espírito nos ajuda em nossa fraqueza"],
+    ["João 16:33","Em Cristo, encontramos paz em meio às aflições"]
   ];
   var FINADOS = ["Dia de Finados","A saudade permanece, mas em Cristo encontramos esperança"];
   var ymd=(function(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");})();
@@ -264,7 +271,15 @@
     });
     atual = new Audio(src);
     try{ var px=new Image(); px.src="/q-palavra-play?t="+Date.now(); }catch(e){}
-    atual.play();
+    var tentativa = atual;
+    atual.addEventListener("error", function(){
+      if(atual !== tentativa) return;
+      ico(btn,false);
+      var msg = label || document.getElementById("estado");
+      if(msg) msg.textContent = "Áudio ainda não disponível";
+    });
+    var pr = atual.play();
+    if(pr && pr.catch) pr.catch(function(){});
     ico(btn,true);
     if(label) label.textContent = "Ouvindo…";
     atual.addEventListener("ended", function(){
@@ -341,8 +356,10 @@
   }
   DIAS.forEach(function(par, i){
     var d = i+1;
-    if(d===1) faixa("Diário 1 · Dias 1 a 60");
-    if(d===61) faixa("Diário 2 · Dias 61 a 120");
+    if(d===1) faixa("Ciclo 1 · Do medo à paz · Dias 1 a 30");
+    if(d===31) faixa("Ciclo 2 · Uma fé que se renova · Dias 31 a 60");
+    if(d===61) faixa("Ciclo 3 · Chamados para servir · Dias 61 a 90");
+    if(d===91) faixa("Ciclo 4 · Uma caminhada de fé em meio às batalhas da vida · Dias 91 a 120");
     var nn = String(d).padStart(2,"0");
     var li = document.createElement("li");
     var breve = (par[1]==="Em breve" || !par[0]);
