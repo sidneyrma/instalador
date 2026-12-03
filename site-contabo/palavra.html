@@ -231,19 +231,52 @@
     ["1 João 4:18","O amor de Cristo lança fora o medo"],
     ["Salmo 121:7-8","O Senhor guardará a tua saída e a tua entrada"],
     ["Romanos 8:26-28","O Espírito nos ajuda em nossa fraqueza"],
-    ["João 16:33","Em Cristo, encontramos paz em meio às aflições"]
+    ["João 16:33","Em Cristo, encontramos paz em meio às aflições"],
+    ["Salmo 3","Quando todos parecem estar contra você"],
+    ["Salmo 4","Dormir em paz com a mente cheia"],
+    ["Salmo 6","Cansado de chorar de noite"],
+    ["Salmo 13","Até quando, Senhor? A espera que machuca"],
+    ["Salmo 22","Quando Deus parece estar longe"],
+    ["Salmo 25","Sem saber que caminho seguir"],
+    ["Salmo 31","Nas tuas mãos estão os meus dias"],
+    ["Salmo 38","Quando a culpa pesa até no corpo"],
+    ["Salmo 32","A alegria de quem para de esconder"],
+    ["Salmo 39","Quando a boca se cala e o coração arde"],
+    ["Salmo 55","A traição de quem andava comigo"],
+    ["Salmo 69","Quando a água chega ao pescoço"],
+    ["Salmo 70","Senhor, apressa-te: a ajuda não pode esperar"],
+    ["Salmo 61","Longe de casa, longe de tudo"],
+    ["Salmo 142","Solidão: parece que ninguém se importa"],
+    ["Salmo 43","Por que estás abatida, minha alma?"],
+    ["Jó 23:8-10","Não vejo Deus, mas ele conhece o meu caminho"],
+    ["Lamentações 3:31-33","O Senhor não rejeita para sempre"],
+    ["Jeremias 17:14","Cura-me, Senhor, e serei curado"],
+    ["Isaías 61:1-3","Beleza em lugar de cinzas"],
+    ["Salmo 40","Da cova do desespero para a rocha firme"],
+    ["Salmo 77","Noites sem sono lembrando o que Deus já fez"],
+    ["Salmo 86","Um coração dividido precisa de Deus"],
+    ["Salmo 88","Quando só resta a escuridão"],
+    ["Salmo 102","A oração de quem está sem forças"],
+    ["Salmo 143","Ensina-me a fazer a tua vontade"],
+    ["Salmo 130","Das profundezas clamo a ti"],
+    ["Mateus 26:39","Não seja como eu quero, mas como tu queres"],
+    ["2 Coríntios 4:16-18","O que se vê passa; o que não se vê permanece"],
+    ["Habacuque 3:17-19","Ainda que tudo falte, eu me alegro no Senhor"],
+
   ];
   var FINADOS = ["Dia de Finados","A saudade permanece, mas em Cristo encontramos esperança"];
   var ymd=(function(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");})();
   var ehFinados = (ymd[1]==="11" && ymd[2]==="02");
-  var AUDIOS_PRONTOS = 80;
+  // A página cataloga 150 mensagens, mas a seleção diária usa somente os 120 áudios liberados.
+  // O passo 17 mantém esta sequência deliberadamente diferente da sequência da Home.
+  var AUDIOS_PRONTOS = 120;
   var day=(function(){var start=Date.UTC(2026,8,1);var now=Date.UTC(+ymd[0],+ymd[1]-1,+ymd[2]);var diff=Math.round((now-start)/864e5);if(diff<0) diff=0; return ((diff*17)%AUDIOS_PRONTOS+AUDIOS_PRONTOS)%AUDIOS_PRONTOS+1;})();
   var n = ehFinados ? "finados" : String(day).padStart(2,"0");
   var info = ehFinados ? FINADOS : DIAS[day-1];
   document.getElementById("titulo").textContent = ehFinados ? FINADOS[0] : ("Dia " + day + " · " + info[0]);
   document.getElementById("ref").textContent = info[1];
 
-  // Mantenha este token igual ao da Home; troque-o quando uma fala diária mudar.
+  // Token de cache desta seleção da Palavra; troque-o quando uma fala diária mudar.
   var AUDIO_VERSION = "20261117";
   function audioUrl(nn){
     if(String(nn)==="finados") return "/audio/palavra-dia-finados.mp3?v=" + AUDIO_VERSION;
@@ -360,8 +393,11 @@
     if(d===31) faixa("Ciclo 2 · Uma fé que se renova · Dias 31 a 60");
     if(d===61) faixa("Ciclo 3 · Chamados para servir · Dias 61 a 90");
     if(d===91) faixa("Ciclo 4 · Uma caminhada de fé em meio às batalhas da vida · Dias 91 a 120");
+    if(d===121) faixa("Ciclo 5 · Quando a dor aperta · Dias 121 a 150 · EM BREVE");
     var nn = String(d).padStart(2,"0");
     var li = document.createElement("li");
+    // O limite de 120 vale somente para a sugestão diária; os dias 121-150
+    // continuam visíveis e clicáveis para permitir o teste progressivo dos MP3s.
     var breve = (par[1]==="Em breve" || !par[0]);
     if(d===day && !ehFinados && !breve) li.className = "hoje-row";
     if(breve) li.className = (li.className ? li.className+" " : "") + "breve";

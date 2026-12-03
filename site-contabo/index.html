@@ -686,7 +686,9 @@ src="https://www.facebook.com/tr?id=1142262935332224&ev=PageView&noscript=1" alt
       </div>
 
       <script id="missao-audio-url-version">
+        // A Home usa uma sequência própria para reduzir repetição com palavra.html.
         // Altere AUDIO_VERSION quando uma fala diária for substituída.
+        window.MISSAO_AUDIO_COUNT = 120;
         window.MISSAO_AUDIO_VERSION = "20261105";
         window.missaoAudioUrl = function (numero) {
           var dia = String(numero).padStart(2, "0");
@@ -714,8 +716,8 @@ src="https://www.facebook.com/tr?id=1142262935332224&ev=PageView&noscript=1" alt
 </script>
       <script>
       (function(){
-        var refs=["Salmo 23","João 14:27","Isaías 41:10","Filipenses 4:6-7","Mateus 11:28","Salmo 91","Josué 1:9","Romanos 8:28","Salmo 46","João 3:16","Provérbios 3:5-6","Isaías 40:31","Mateus 6:33","Salmo 121","2 Timóteo 1:7","Lamentações 3:22","João 8:32","Salmo 27:1","Romanos 8:38","Mateus 5:14","Salmo 34","Jeremias 29:11","João 16:33","Hebreus 13:5","Salmo 139","Gálatas 5:22","1 Pedro 5:7","Efésios 2:8","Apocalipse 21:4","Números 6:24","Salmo 23","Filipenses 1:6","Isaías 43:2","2 Coríntios 12:9","Mateus 7:7","Salmo 37:4","João 15:5","Filipenses 4:8","Salmo 56:8","Mateus 18:20","1 Coríntios 13:4","Romanos 12:2","Salmo 42:1","2 Coríntios 5:17","Salmo 30:5","Isaías 41:10","Colossenses 3:23","Salmo 16:11","Provérbios 18:10","Mateus 12:20","João 14:27","Salmo 51:10","1 João 1:9","Filipenses 3:13","1 Pedro 1:3","Miquéias 6:8","Mateus 5:9","Salmo 90:12","1 Tessalonicenses 5:16","João 14:2","Salmo 119:105","Provérbios 4:23","Lucas 9:23","Romanos 12:1","Isaías 6:1-8","Jeremias 1:4-8","Êxodo 3:1-12","Lucas 5:1-11","João 13:12-15","Marcos 10:42-45","1 Pedro 4:10-11","1 Coríntios 12:4-7","Gálatas 6:9-10","Lucas 10:25-37","Mateus 9:35-38","Atos 1:8","Mateus 28:18-20","1 Pedro 2:9-10","Efésios 4:1-6","Colossenses 3:12-14"];
-        var day=(function(){var s=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");var start=Date.UTC(2026,8,1);var now=Date.UTC(+s[0],+s[1]-1,+s[2]);var diff=Math.round((now-start)/864e5);return ((diff%80)+80)%80+1;})();
+        var refs=["Salmo 23","João 14:27","Isaías 41:10","Filipenses 4:6-7","Mateus 11:28","Salmo 91","Josué 1:9","Romanos 8:28","Salmo 46","João 3:16","Provérbios 3:5-6","Isaías 40:31","Mateus 6:33","Salmo 121","2 Timóteo 1:7","Lamentações 3:22","João 8:32","Salmo 27:1","Romanos 8:38","Mateus 5:14","Salmo 34","Jeremias 29:11","João 16:33","Hebreus 13:5","Salmo 139","Gálatas 5:22","1 Pedro 5:7","Efésios 2:8","Apocalipse 21:4","Números 6:24","Salmo 23","Filipenses 1:6","Isaías 43:2","2 Coríntios 12:9","Mateus 7:7","Salmo 37:4","João 15:5","Filipenses 4:8","Salmo 56:8","Mateus 18:20","1 Coríntios 13:4","Romanos 12:2","Salmo 42:1","2 Coríntios 5:17","Salmo 30:5","Isaías 41:10","Colossenses 3:23","Salmo 16:11","Provérbios 18:10","Mateus 12:20","João 14:27","Salmo 51:10","1 João 1:9","Filipenses 3:13","1 Pedro 1:3","Miquéias 6:8","Mateus 5:9","Salmo 90:12","1 Tessalonicenses 5:16","João 14:2","Salmo 119:105","Provérbios 4:23","Lucas 9:23","Romanos 12:1","Isaías 6:1-8","Jeremias 1:4-8","Êxodo 3:1-12","Lucas 5:1-11","João 13:12-15","Marcos 10:42-45","1 Pedro 4:10-11","1 Coríntios 12:4-7","Gálatas 6:9-10","Lucas 10:25-37","Mateus 9:35-38","Atos 1:8","Mateus 28:18-20","1 Pedro 2:9-10","Efésios 4:1-6","Colossenses 3:12-14","Tiago 1:5","Tiago 1:22-25","Provérbios 16:3","Gênesis 12:1-4","Ester 4:13-16","Hebreus 12:1-3","2 Coríntios 4:7-10","Filipenses 2:3-8","2 Timóteo 2:1-2","2 Timóteo 4:6-8","Lucas 15:11-32","João 10:10-11","Romanos 5:8","1 Coríntios 10:13","Hebreus 4:12","Tiago 4:7-8","Salmo 1:1-3","Mateus 5:16","João 1:1-5","Apocalipse 3:20","Mateus 26:41","Romanos 6:12-14","1 Coríntios 10:13","Efésios 4:26-27","Colossenses 3:13","Provérbios 15:1","Provérbios 22:6","Lucas 15:20","Salmo 147:3","Mateus 5:44","Isaías 53:3-5","Salmo 41:3","2 Coríntios 1:3-4","Salmo 34:17-18","Efésios 6:10-13","Tiago 4:7-8","1 João 4:18","Salmo 121:7-8","Romanos 8:26-28","João 16:33"];
+        var day=(function(){var s=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");var start=Date.UTC(2026,8,1);var now=Date.UTC(+s[0],+s[1]-1,+s[2]);var diff=Math.round((now-start)/864e5);var totalAudios=Number(window.MISSAO_AUDIO_COUNT)||120;return ((diff%totalAudios)+totalAudios)%totalAudios+1;})();
         var n=String(day).padStart(2,"0");
         var box=document.getElementById("palavra-hoje");
         var ref=document.getElementById("ph-ref");
@@ -791,7 +793,7 @@ src="https://www.facebook.com/tr?id=1142262935332224&ev=PageView&noscript=1" alt
       var noCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if(!noCelular || !navigator.share || !navigator.canShare ||
          typeof File === "undefined" || typeof Blob === "undefined"){ compartilharLink(); return; }
-      var day=(function(){var s=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");var start=Date.UTC(2026,8,1);var now=Date.UTC(+s[0],+s[1]-1,+s[2]);var diff=Math.round((now-start)/864e5);return ((diff%80)+80)%80+1;})();
+      var day=(function(){var s=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");var start=Date.UTC(2026,8,1);var now=Date.UTC(+s[0],+s[1]-1,+s[2]);var diff=Math.round((now-start)/864e5);var totalAudios=Number(window.MISSAO_AUDIO_COUNT)||120;return ((diff%totalAudios)+totalAudios)%totalAudios+1;})();
       var nn=String(day).padStart(2,"0");
       var audioUrl=window.missaoAudioUrl(nn);
       fetch(audioUrl,{cache:"no-store"})
@@ -1239,7 +1241,7 @@ document.getElementById("sdd-n").textContent="Salmo "+n;document.getElementById(
         <p style="color:rgba(246,241,231,.75);font-style:italic;margin-top:18px;">"Sejam praticantes da palavra, e não apenas ouvintes." (Tg 1:22)</p>
       </div>
       <div class="offer-price">
-        <div class="topo-preco" style="color:#b42318;font-weight:800;">SOMENTE HOJE<strong>Pagamento único · Acesso vitalício</strong></div>
+        <div class="topo-preco" style="color:#b42318;font-weight:800;"><span id="home-oferta-status">OFERTA ESPECIAL ATÉ 08/12/2026, 00H (BRASÍLIA)</span><strong>Pagamento único · Acesso vitalício</strong></div>
         <div class="old">De: R$ 169,90</div>
         <div class="new">Por R$ 19,90</div>
         <small class="note" style="margin-bottom:10px;">Pix imediato · Cartão até 4x</small>
@@ -2092,7 +2094,7 @@ function quizResultado() {
     titulo = 'Você Está Pronto(a) para Encontrar o seu Caminho';
     texto = 'Você sente que algo falta, que existe um chamado maior e uma direção que ainda não ficou clara. A sua alma pede propósito e firmeza para dar o próximo passo.';
     livroTitulo = 'Livro 07: O Caminho do Despertar';
-    livroUrl = '/guardar';
+    livroUrl = '/guardar.html';
   }
   // Fe, Palavra e esperanca
   else if (r1 === 'esperanca' || r0 === 'mascara' || r2 === 'ciclos' || r1 === 'distancia') {
@@ -2884,6 +2886,59 @@ body.cta-cursos-ativo{padding-bottom:96px}
   if(fechar){
     fechar.addEventListener('click', esconder);
   }
+})();
+</script>
+
+<script id="js-oferta-home-v1">
+(function(){
+  "use strict";
+  // 08/12/2026 00:00 em America/Sao_Paulo (UTC-3).
+  var FIM_OFERTA = Date.UTC(2026,11,8,3,0,0);
+  function atualizarTextoVisivel(root){
+    var walker = document.createTreeWalker(root, 4, null, false);
+    var no;
+    while((no = walker.nextNode())){
+      var pai = no.parentNode;
+      var tag = pai && pai.nodeName ? pai.nodeName.toUpperCase() : "";
+      if(tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") continue;
+      if(no.nodeValue.indexOf("19,90") >= 0){
+        no.nodeValue = no.nodeValue.replace(/19,90/g, "29,90");
+      }
+    }
+  }
+  function atualizarAtributos(){
+    document.querySelectorAll("a[aria-label],a[title]").forEach(function(a){
+      ["aria-label","title"].forEach(function(attr){
+        var valor = a.getAttribute(attr);
+        if(valor && valor.indexOf("19,90") >= 0) a.setAttribute(attr, valor.replace(/19,90/g, "29,90"));
+      });
+    });
+    document.querySelectorAll('meta[name="description"],meta[property="og:description"]').forEach(function(meta){
+      var valor = meta.getAttribute("content");
+      if(valor && valor.indexOf("19,90") >= 0) meta.setAttribute("content", valor.replace(/19,90/g, "29,90"));
+    });
+  }
+  function aplicar(){
+    if(Date.now() < FIM_OFERTA) return false;
+    document.querySelectorAll('a[href^="/black-friday"]').forEach(function(a){
+      a.setAttribute("href", "/guardar.html");
+    });
+    var status = document.getElementById("home-oferta-status");
+    if(status) status.textContent = "OFERTA REGULAR";
+    atualizarTextoVisivel(document.body);
+    atualizarAtributos();
+    document.documentElement.setAttribute("data-oferta", "regular");
+    return true;
+  }
+  var timer = null;
+  function verificar(){
+    if(aplicar() && timer){
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+  verificar();
+  if(!document.documentElement.hasAttribute("data-oferta")) timer = window.setInterval(verificar, 1000);
 })();
 </script>
 
